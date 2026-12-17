@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "biotech-fda-mcp-server"
+version = "0.1.0"
+description = "Standalone MIT MCP server for querying ClinicalTrials.gov, OpenFDA shortages/510(k)/recalls, and OpenAlex grants."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Victor Berg" }]
+keywords = [
+  "mcp",
+  "mcp-server",
+  "model-context-protocol",
+  "clinical-trials",
+  "openfda",
+  "fda",
+  "biotech",
+  "pharma",
+  "openalex",
+  "life-sciences",
+  "medtech",
+  "research",
+]
+dependencies = [
+  "mcp>=2.0.0,<3",
+  "httpx>=0.27.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0"]
+
+[project.urls]
+Repository = "https://github.com/bergvictor/biotech-fda-mcp-server"
+Issues = "https://github.com/bergvictor/biotech-fda-mcp-server/issues"
+
+[project.scripts]
+biotech-fda-mcp = "biotech_fda_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/biotech_fda_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

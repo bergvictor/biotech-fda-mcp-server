@@ -1,0 +1,97 @@
+# biotech-fda-mcp-server
+
+Standalone, MIT-licensed Model Context Protocol (MCP) server for querying ClinicalTrials.gov studies, OpenFDA drug shortages, FDA 510(k) device clearances and recalls, and OpenAlex research grants over `stdio`. No API keys are required.
+
+## Tools
+
+| Tool | Parameters | Defaults | Official Source |
+| --- | --- | --- | --- |
+| `search_clinical_trials` | `condition`, `intervention`, `phase`, `status`, `industry_only`, `limit` | `""`, `""`, `""`, `"RECRUITING"`, `False`, `10` | ClinicalTrials.gov API v2 (`/api/v2/studies`) |
+| `search_fda_drug_shortages` | `query`, `status`, `limit` | `""`, `"Current"`, `10` | OpenFDA Drug Shortages (`/drug/shortages.json`) |
+| `search_fda_devices_and_recalls` | `mode`, `query`, `recall_class`, `limit` | `"510k"`, `""`, `""`, `10` | OpenFDA 510(k) and Enforcement (`/device/510k.json`, `/device/enforcement.json`, `/drug/enforcement.json`) |
+| `search_openalex_grants` | `query`, `country`, `grants_only`, `open_access_only`, `limit` | `""`, `""`, `True`, `False`, `10` | OpenAlex Works API (`/works`) |
+
+All four tools are read-only, return compact JSON, and clamp `limit` to `1..50` (default `10`).
+
+- `search_clinical_trials` returns studies ordered by `LastUpdatePostDate:desc` with NCT ID, title, lead sponsor and sponsor class, phases, status, enrollment, conditions, interventions, principal investigator, central and site contact emails and phones, and locations. `phase` accepts comma-separated values such as `EARLY_PHASE1`, `PHASE1`, `PHASE2`, `PHASE3`, `PHASE4`, or `NA`. `status` accepts comma-separated ClinicalTrials.gov overall statuses, or `""` / `"all"` for all statuses. Set `industry_only=True` to restrict results to `INDUSTRY` lead sponsors.
+- `search_fda_drug_shortages` returns shortage records ordered by `update_date:desc` with generic and brand names, company, status, availability, dosage form, NDCs, initial and update dates, and shortage reason. `status` accepts `Current`, `Resolved`, `To Be Discontinued`, `Discontinued`, or `""` / `"all"` for all statuses.
+- `search_fda_devices_and_recalls` supports `mode` values `510k`, `device_recalls`, and `drug_recalls`, returning normalized applicant or recalling firm, device or product description, clearance or report date, recall classification (`Class I`, `Class II`, `Class III`), reason, and K-number or recall number. `recall_class` applies to `device_recalls` and `drug_recalls` (accepts `Class I`, `Class II`, `Class III`, `I`, `II`, or `III`).
+- `search_openalex_grants` queries OpenAlex works with polite-pool `mailto` identification, filtering funded works via non-null `awards.id` when `grants_only=True`. Returns OpenAlex ID, DOI, title, publication date, citation count, open-access PDF URL, funders, award IDs, corresponding authors, institutions, countries, and a reconstructed abstract snippet. `country` accepts comma-separated ISO-2 institution country codes (such as `US`, `GB`, `NO`).
+
+## Installation
+
+Run directly with `uvx`:
+
+```bash
+uvx --from git+https://github.com/bergvictor/biotech-fda-mcp-server biotech-fda-mcp
+```
+
+Or install with `pip` inside a virtual environment (Python 3.10+):
+
+```bash
+python -m venv .venv
+.venv/bin/pip install git+https://github.com/bergvictor/biotech-fda-mcp-server.git
+```
+
+Or run with Docker:
+
+```bash
+docker run -i --rm ghcr.io/bergvictor/biotech-fda-mcp-server:0.1.0
+```
+
+## Client Configuration
+
+### Claude Desktop
+
+Add to `claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "biotech-fda-mcp": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/bergvictor/biotech-fda-mcp-server", "biotech-fda-mcp"]
+    }
+  }
+}
+```
+
+### Cursor
+
+Add the same `mcpServers` entry to `.cursor/mcp.json` (project) or `~/.cursor/mcp.json` (global):
+
+```json
+{
+  "mcpServers": {
+    "biotech-fda-mcp": {
+      "command": "uvx",
+      "args": ["--from", "git+https://github.com/bergvictor/biotech-fda-mcp-server", "biotech-fda-mcp"]
+    }
+  }
+}
+```
+
+### Claude Code
+
+```bash
+claude mcp add biotech-fda-mcp -- uvx --from git+https://github.com/bergvictor/biotech-fda-mcp-server biotech-fda-mcp
+```
+
+## Development
+
+```bash
+git clone https://github.com/bergvictor/biotech-fda-mcp-server.git
+cd biotech-fda-mcp-server
+python -m venv .venv
+.venv/bin/pip install -e ".[dev]"
+.venv/bin/pytest -v
+```
+
+## License
+
+[MIT](LICENSE)
+
+## Related
+
+For teams needing scheduled Slack or n8n alerts and persistent `onlyNew` deduplication across these feeds,
+see [vimplement-tools.pages.dev/pharma-biotech-fda-api](https://vimplement-tools.pages.dev/pharma-biotech-fda-api/).

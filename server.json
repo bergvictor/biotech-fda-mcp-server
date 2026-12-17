@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.bergvictor/biotech-fda-mcp-server",
+  "title": "Biotech & FDA MCP Server",
+  "description": "Query ClinicalTrials.gov studies, OpenFDA drug shortages, 510(k)/recalls, and OpenAlex grants.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/bergvictor/biotech-fda-mcp-server",
+    "source": "github",
+    "id": "1500112937"
+  },
+  "packages": [
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/bergvictor/biotech-fda-mcp-server:0.1.0",
+      "runtimeHint": "docker",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
