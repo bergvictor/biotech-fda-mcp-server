@@ -1,5 +1,7 @@
 # biotech-fda-mcp-server
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-bergvictor-biotech-fda-mcp-server-d5ca85f6/badge.svg)](https://www.tensorblock.co/mcp/servers/github-bergvictor-biotech-fda-mcp-server-d5ca85f6)
+
 Standalone, MIT-licensed Model Context Protocol (MCP) server for querying ClinicalTrials.gov studies, OpenFDA drug shortages, FDA 510(k) device clearances and recalls, and OpenAlex research grants over `stdio`. No API keys are required.
 
 ## Tools
