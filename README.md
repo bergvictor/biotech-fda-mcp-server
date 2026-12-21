@@ -91,7 +91,10 @@ python -m venv .venv
 
 [MIT](LICENSE)
 
-## Related
+## Related Tools & Guides
 
-For teams needing scheduled Slack or n8n alerts and persistent `onlyNew` deduplication across these feeds,
-see [vimplement-tools.pages.dev/pharma-biotech-fda-api](https://vimplement-tools.pages.dev/pharma-biotech-fda-api/).
+- Live browser checker (ClinicalTrials.gov studies & PI contacts): [vimplement-tools.pages.dev/clinical-trials-finder](https://vimplement-tools.pages.dev/clinical-trials-finder/)
+- Live browser checker (FDA 510(k) device clearances & recalls): [vimplement-tools.pages.dev/fda-device-lookup](https://vimplement-tools.pages.dev/fda-device-lookup/)
+- Hosted Pharma, Biotech & FDA APIs (scheduled Slack/n8n alerts and `onlyNew` deduplication): [vimplement-tools.pages.dev/pharma-biotech-fda-api](https://vimplement-tools.pages.dev/pharma-biotech-fda-api/)
+- Guide — Connecting Claude Code & Cursor to live public data APIs via MCP: [vimplement-tools.pages.dev/guides/claude-code-mcp-data-apis](https://vimplement-tools.pages.dev/guides/claude-code-mcp-data-apis/)
+- Done-for-you 48h async pipeline setup ($299 flat): [vimplement-tools.pages.dev/dfy-setup](https://vimplement-tools.pages.dev/dfy-setup/)
