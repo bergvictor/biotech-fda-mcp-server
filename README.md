@@ -18,6 +18,17 @@ All four tools are read-only, return compact JSON, and clamp `limit` to `1..50` 
 - `search_fda_devices_and_recalls` supports `mode` values `510k`, `device_recalls`, and `drug_recalls`, returning normalized applicant or recalling firm, device or product description, clearance or report date, recall classification (`Class I`, `Class II`, `Class III`), reason, and K-number or recall number. `recall_class` applies to `device_recalls` and `drug_recalls` (accepts `Class I`, `Class II`, `Class III`, `I`, `II`, or `III`).
 - `search_openalex_grants` queries OpenAlex works with polite-pool `mailto` identification, filtering funded works via non-null `awards.id` when `grants_only=True`. Returns OpenAlex ID, DOI, title, publication date, citation count, open-access PDF URL, funders, award IDs, corresponding authors, institutions, countries, and a reconstructed abstract snippet. `country` accepts comma-separated ISO-2 institution country codes (such as `US`, `GB`, `NO`).
 
+## Local `stdio` vs Hosted Cloud (Apify PPE) vs `$299` Turnkey Setup
+
+Use this free MIT server for interactive ClinicalTrials.gov, OpenFDA, and OpenAlex lookups (`<=50` records per call) in Claude or Cursor. When you need unattended daily cron schedules, stateful `onlyNew` deduplication across new trials, clearances, shortages, and recalls, bulk CSV/JSON exports, or Slack/Teams/n8n webhook alerts:
+
+| Option | Pricing | What You Get |
+| --- | --- | --- |
+| **Local `stdio` MCP (this repo)** | `$0` (MIT, zero keys) | Interactive ClinicalTrials.gov v2, OpenFDA shortages/510(k)/recalls & OpenAlex grant queries inside Claude Desktop, Cursor, or Claude Code (`<=50` records/call) |
+| **Hosted Apify PPE Actors** | `$4–$5 / 1,000` (`$5/mo` free Apify credit, `$0` idle) | [ClinicalTrials.gov Studies & Contacts (`$4/1k`)](https://apify.com/vimplement/clinicaltrials-gov-studies-contacts-api) · [OpenFDA Medical Devices & Recalls (`$4/1k`)](https://apify.com/vimplement/openfda-medical-devices-recalls-api) · [OpenFDA Drug Shortages & NDC Approvals (`$5/1k`)](https://apify.com/vimplement/openfda-drug-shortages-ndc-approvals-api) — cron schedules, `onlyNew` dedup & bulk CSV/JSON |
+| **Live Browser Checkers & n8n** | `$0` (no signup / MIT JSON) | Checkers: [ClinicalTrials Finder](https://vimplement-tools.pages.dev/clinical-trials-finder/) · [FDA 510(k) & Recall Lookup](https://vimplement-tools.pages.dev/fda-device-lookup/) · [FDA Drug Shortages](https://vimplement-tools.pages.dev/fda-drug-shortages/) · [n8n Workflows #11, #12, #18 & #21](https://vimplement-tools.pages.dev/n8n-templates/) |
+| **Done-For-You 48h Async Setup** | `$299` flat (`$0` retainer) | [Wire ClinicalTrials.gov, OpenFDA & OpenAlex alerts into Slack, Teams, Sheets, CRM, or n8n in 48h](https://vimplement-tools.pages.dev/dfy-setup/?preset=biotech) |
+
 ## Installation
 
 Run directly with `uvx`:
@@ -93,8 +104,7 @@ python -m venv .venv
 
 ## Related Tools & Guides
 
-- Live browser checker (ClinicalTrials.gov studies & PI contacts): [vimplement-tools.pages.dev/clinical-trials-finder](https://vimplement-tools.pages.dev/clinical-trials-finder/)
-- Live browser checker (FDA 510(k) device clearances & recalls): [vimplement-tools.pages.dev/fda-device-lookup](https://vimplement-tools.pages.dev/fda-device-lookup/)
-- Hosted Pharma, Biotech & FDA APIs (scheduled Slack/n8n alerts and `onlyNew` deduplication): [vimplement-tools.pages.dev/pharma-biotech-fda-api](https://vimplement-tools.pages.dev/pharma-biotech-fda-api/)
+- Live browser checker (OpenAlex research papers & grants): [vimplement-tools.pages.dev/research-grants-lookup](https://vimplement-tools.pages.dev/research-grants-lookup/)
+- Pharma, Biotech & FDA API suite overview: [vimplement-tools.pages.dev/pharma-biotech-fda-api](https://vimplement-tools.pages.dev/pharma-biotech-fda-api/)
 - Guide — Connecting Claude Code & Cursor to live public data APIs via MCP: [vimplement-tools.pages.dev/guides/claude-code-mcp-data-apis](https://vimplement-tools.pages.dev/guides/claude-code-mcp-data-apis/)
-- Done-for-you 48h async pipeline setup ($299 flat): [vimplement-tools.pages.dev/dfy-setup](https://vimplement-tools.pages.dev/dfy-setup/)
+- Full 22-tool hosted MCP toolkit: [github.com/bergvictor/vimplement-mcp-toolkit](https://github.com/bergvictor/vimplement-mcp-toolkit)
