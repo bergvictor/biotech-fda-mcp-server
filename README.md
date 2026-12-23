@@ -25,9 +25,22 @@ Use this free MIT server for interactive ClinicalTrials.gov, OpenFDA, and OpenAl
 | Option | Pricing | What You Get |
 | --- | --- | --- |
 | **Local `stdio` MCP (this repo)** | `$0` (MIT, zero keys) | Interactive ClinicalTrials.gov v2, OpenFDA shortages/510(k)/recalls & OpenAlex grant queries inside Claude Desktop, Cursor, or Claude Code (`<=50` records/call) |
+| **Zero-Install Remote MCP & x402 Catalog (Base USDC)** | `$0` MCP preview · `$0.005–$0.01/call` Base USDC (`eip155:8453`, zero API key) | Streamable HTTP MCP at [vimplement-tools.pages.dev/api/mcp](https://vimplement-tools.pages.dev/api/mcp) (12 companion live tools across SEC EDGAR, CISA KEV, OFAC, GovCon, ATS Jobs, Markets, Shopify & Brreg) · [x402 Catalog & Docs](https://vimplement-tools.pages.dev/x402/) · [`/.well-known/x402`](https://vimplement-tools.pages.dev/.well-known/x402) |
 | **Hosted Apify PPE Actors** | `$4–$5 / 1,000` (`$5/mo` free Apify credit, `$0` idle) | [ClinicalTrials.gov Studies & Contacts (`$4/1k`)](https://apify.com/vimplement/clinicaltrials-gov-studies-contacts-api) · [OpenFDA Medical Devices & Recalls (`$4/1k`)](https://apify.com/vimplement/openfda-medical-devices-recalls-api) · [OpenFDA Drug Shortages & NDC Approvals (`$5/1k`)](https://apify.com/vimplement/openfda-drug-shortages-ndc-approvals-api) — cron schedules, `onlyNew` dedup & bulk CSV/JSON |
 | **Live Browser Checkers & n8n** | `$0` (no signup / MIT JSON) | Checkers: [ClinicalTrials Finder](https://vimplement-tools.pages.dev/clinical-trials-finder/) · [FDA 510(k) & Recall Lookup](https://vimplement-tools.pages.dev/fda-device-lookup/) · [FDA Drug Shortages](https://vimplement-tools.pages.dev/fda-drug-shortages/) · [n8n Workflows #11, #12, #18 & #21](https://vimplement-tools.pages.dev/n8n-templates/) |
 | **Done-For-You 48h Async Setup** | `$299` flat (`$0` retainer) | [Wire ClinicalTrials.gov, OpenFDA & OpenAlex alerts into Slack, Teams, Sheets, CRM, or n8n in 48h](https://vimplement-tools.pages.dev/dfy-setup/?preset=biotech) |
+
+### Zero-Install Remote MCP & x402 Base USDC Pay-Per-Call
+
+Alongside the hosted ClinicalTrials.gov and OpenFDA Apify Actors above, you can connect directly to the zero-install Streamable HTTP MCP server (12 companion live data tools, zero API key required):
+
+```bash
+claude mcp add --transport http vimplement-live https://vimplement-tools.pages.dev/api/mcp
+```
+
+Cursor / Claude Desktop `mcp.json`: `{"mcpServers": {"vimplement-live": {"url": "https://vimplement-tools.pages.dev/api/mcp"}}}`
+
+Browse the 12 pay-per-call Base Mainnet USDC (`eip155:8453`, `$0.005–$0.01/call`, zero API keys) companion endpoints at [vimplement-tools.pages.dev/x402/](https://vimplement-tools.pages.dev/x402/) and [`/.well-known/x402`](https://vimplement-tools.pages.dev/.well-known/x402).
 
 ## Installation
 
