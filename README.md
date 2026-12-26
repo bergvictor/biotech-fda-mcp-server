@@ -2,6 +2,16 @@
 
 Standalone, MIT-licensed Model Context Protocol (MCP) server for querying ClinicalTrials.gov studies, OpenFDA drug shortages, FDA 510(k) device clearances and recalls, and OpenAlex research grants over `stdio`. No API keys are required.
 
+## Instant Hosted Cloud Access (Zero Local Setup)
+
+Skip local `uvx`/Python setup — query OpenFDA drug shortages, 510(k) device clearances & recalls directly over hosted MCP, pay per call in Base USDC with no API key, or run scheduled ClinicalTrials & FDA monitors with Card/PayPal:
+
+| Access Mode | Pricing & Billing | Direct Live Endpoints |
+| --- | --- | --- |
+| **Free Preview Remote MCP** | **`$0`** (zero auth, zero install) | [`vimplement-tools.pages.dev/api/mcp`](https://vimplement-tools.pages.dev/api/mcp) — `15` zero-auth tools + `x402_bulk_data_query` |
+| **Pure Pay-Per-Call x402 MCP / REST** | **`$0.005–$0.01 / call`** (Base USDC, no API key) | [`vimplement-tools.pages.dev/api/x402/mcp`](https://vimplement-tools.pages.dev/api/x402/mcp) · [`vimplement-tools.pages.dev/x402/`](https://vimplement-tools.pages.dev/x402/) (25 PaidByBots-verified Base USDC endpoints incl. [`/api/x402/fda-shortages`](https://vimplement-tools.pages.dev/api/x402/fda-shortages), [`/api/x402/fda-devices`](https://vimplement-tools.pages.dev/api/x402/fda-devices)) |
+| **Managed Bulk API on Apify Store** | **`$2.50 / 1k`** (`$1–$4/1k` suite, Card/PayPal live) | [ClinicalTrials.gov Studies & Contacts](https://apify.com/vimplement/clinicaltrials-gov-studies-contacts-api) · [OpenFDA Medical Devices & Recalls](https://apify.com/vimplement/openfda-medical-devices-recalls-api) · [OpenFDA Drug Shortages & NDC Approvals](https://apify.com/vimplement/openfda-drug-shortages-ndc-approvals-api) |
+
 ## Tools
 
 | Tool | Parameters | Defaults | Official Source |
